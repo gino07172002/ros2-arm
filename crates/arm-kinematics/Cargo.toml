@@ -1,0 +1,10 @@
+[package]
+name = "arm-kinematics"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "In-house 6-DOF robotic arm kinematics, DLS IK, S-curve trajectory interpolation, and safety supervisor (FANUC M-10iA URDF-matched)"
+
+[dependencies]
+glam.workspace = true
+serde.workspace = true

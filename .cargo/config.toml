@@ -1,0 +1,3 @@
+[build]
+# Keep parallel jobs bounded when compiling wgpu/Axiom crates on Windows.
+jobs = 2

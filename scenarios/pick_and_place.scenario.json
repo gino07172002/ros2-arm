@@ -1,0 +1,248 @@
+{
+  "ticks": 2250,
+  "commands": [
+    {
+      "tick": 5,
+      "operation": {
+        "op": "command",
+        "command": {
+          "kind": "call",
+          "capability": "arm",
+          "action": "randomize_workpieces",
+          "args": { "seed": 42 }
+        }
+      }
+    },
+    {
+      "tick": 10,
+      "operation": {
+        "op": "command",
+        "command": {
+          "kind": "call",
+          "capability": "arm",
+          "action": "set_obstacle",
+          "args": { "enabled": true }
+        }
+      }
+    },
+    {
+      "tick": 15,
+      "operation": {
+        "op": "command",
+        "command": {
+          "kind": "call",
+          "capability": "arm",
+          "action": "run_task",
+          "args": { "mode": "single", "continuous": false }
+        }
+      }
+    },
+    {
+      "tick": 2100,
+      "operation": {
+        "op": "assert",
+        "assertion": {
+          "kind": "call",
+          "action": "arm.inspect",
+          "pointer": "/completed_cycles",
+          "op": "eq",
+          "value": 1
+        }
+      }
+    },
+    {
+      "tick": 2100,
+      "operation": {
+        "op": "assert",
+        "assertion": {
+          "kind": "call",
+          "action": "arm.inspect",
+          "pointer": "/placed_workpieces",
+          "op": "eq",
+          "value": 1
+        }
+      }
+    },
+    {
+      "tick": 2100,
+      "operation": {
+        "op": "assert",
+        "assertion": {
+          "kind": "call",
+          "action": "arm.inspect",
+          "pointer": "/sensors/tray_presence_di/3",
+          "op": "eq",
+          "value": true
+        }
+      }
+    },
+    {
+      "tick": 2120,
+      "operation": {
+        "op": "command",
+        "command": {
+          "kind": "call",
+          "capability": "arm",
+          "action": "set_sensor_fault",
+          "args": { "light_curtain_breach": true }
+        }
+      }
+    },
+    {
+      "tick": 2125,
+      "operation": {
+        "op": "assert",
+        "assertion": {
+          "kind": "call",
+          "action": "arm.inspect",
+          "pointer": "/safety_level",
+          "op": "eq",
+          "value": "estop"
+        }
+      }
+    },
+    {
+      "tick": 2125,
+      "operation": {
+        "op": "assert",
+        "assertion": {
+          "kind": "call",
+          "action": "arm.inspect",
+          "pointer": "/sensors/sto_active",
+          "op": "eq",
+          "value": true
+        }
+      }
+    },
+    {
+      "tick": 2140,
+      "operation": {
+        "op": "command",
+        "command": {
+          "kind": "call",
+          "capability": "arm",
+          "action": "estop",
+          "args": { "active": false }
+        }
+      }
+    },
+    {
+      "tick": 2160,
+      "operation": {
+        "op": "command",
+        "command": {
+          "kind": "call",
+          "capability": "arm",
+          "action": "set_sensor_fault",
+          "args": { "camera_offline": true }
+        }
+      }
+    },
+    {
+      "tick": 2165,
+      "operation": {
+        "op": "command",
+        "command": {
+          "kind": "call",
+          "capability": "arm",
+          "action": "run_task",
+          "args": { "mode": "single", "continuous": false }
+        }
+      }
+    },
+    {
+      "tick": 2170,
+      "operation": {
+        "op": "assert",
+        "assertion": {
+          "kind": "call",
+          "action": "arm.inspect",
+          "pointer": "/task_phase",
+          "op": "eq",
+          "value": "fault"
+        }
+      }
+    },
+    {
+      "tick": 2180,
+      "operation": {
+        "op": "command",
+        "command": {
+          "kind": "call",
+          "capability": "arm",
+          "action": "set_sensor_fault",
+          "args": { "clear_all": true }
+        }
+      }
+    },
+    {
+      "tick": 2190,
+      "operation": {
+        "op": "command",
+        "command": {
+          "kind": "call",
+          "capability": "arm",
+          "action": "move_pose",
+          "args": { "position": [0.80, 0.0, 0.58], "yaw_deg": 0.0, "planner": "OMPL" }
+        }
+      }
+    },
+    {
+      "tick": 2200,
+      "operation": {
+        "op": "command",
+        "command": {
+          "kind": "call",
+          "capability": "arm",
+          "action": "set_joints",
+          "args": { "joints": [0.0, 1.25, -0.55, 0.0, -0.5, 0.0], "direct": true }
+        }
+      }
+    }
+  ],
+  "assertions": [
+    { "kind": "finite" },
+    {
+      "kind": "call",
+      "action": "arm.inspect",
+      "pointer": "/safety_level",
+      "op": "eq",
+      "value": "normal"
+    },
+    {
+      "kind": "call",
+      "action": "arm.inspect",
+      "pointer": "/completed_cycles",
+      "op": "eq",
+      "value": 1
+    },
+    {
+      "kind": "call",
+      "action": "arm.inspect",
+      "pointer": "/placed_workpieces",
+      "op": "eq",
+      "value": 1
+    },
+    {
+      "kind": "call",
+      "action": "arm.inspect",
+      "pointer": "/obstacle_collision",
+      "op": "eq",
+      "value": false
+    },
+    {
+      "kind": "call",
+      "action": "arm.inspect",
+      "pointer": "/estop",
+      "op": "eq",
+      "value": false
+    },
+    {
+      "kind": "call",
+      "action": "arm.inspect",
+      "pointer": "/stl_loaded",
+      "op": "eq",
+      "value": 7
+    }
+  ]
+}

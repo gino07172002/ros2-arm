@@ -1,0 +1,15 @@
+[package]
+name = "arm-demo"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Standalone Axiom + Robotic Arm Digital Twin CLI and windowed workstation executable"
+
+[[bin]]
+name = "arm-demo"
+path = "src/main.rs"
+
+[dependencies]
+axiom.workspace = true
+axiom-runtime.workspace = true
+arm-plugin.workspace = true

@@ -1,0 +1,11 @@
+{
+  "id": "industrial.arm-cell",
+  "version": 1,
+  "world": "world.json",
+  "capabilities": {
+    "arm": 1,
+    "camera": 1,
+    "core": 1,
+    "render": 1
+  }
+}

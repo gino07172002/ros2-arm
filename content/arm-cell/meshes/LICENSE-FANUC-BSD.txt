@@ -1,0 +1,6 @@
+The visual STL meshes in this directory (`base_link.stl`, `link_1.stl` .. `link_6.stl`)
+are copied from ROS 2 Humble `moveit_resources_fanuc_description` (FANUC M-10iA, BSD License).
+
+Copyright (c) Willow Garage / MoveIt Resources contributors (BSD License).
+Source package: `/opt/ros/humble/share/moveit_resources_fanuc_description`
+URL: https://github.com/ros-planning/moveit_resources

@@ -1,0 +1,17 @@
+[package]
+name = "arm-plugin"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Axiom Engine native Plugin for the 6-DOF industrial robotic arm digital twin, Teach Pendant HMI, and ROS 2 MoveIt 2 bridge"
+
+[dependencies]
+anyhow.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+glam.workspace = true
+egui.workspace = true
+axiom-core.workspace = true
+axiom-runtime.workspace = true
+axiom-animation.workspace = true
+arm-kinematics.workspace = true

@@ -1,0 +1,21 @@
+# Build outputs & runtime caches
+/target/
+/data/
+/artifacts/
+
+# ROS 2 colcon build artifacts
+/ros2_ws/build/
+/ros2_ws/install/
+/ros2_ws/log/
+
+# Local databases & Python caches
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+__pycache__/
+*.pyc
+*.pyo
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
